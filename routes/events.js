@@ -1,6 +1,9 @@
 
 let express = require('express');
 let router = express.Router();
+// Import the Event model.
+require('../models/event');
+const Event = require('mongoose').model('Event');
 
 // Temporary event data
 let events = [
@@ -27,12 +30,20 @@ let events = [
   }
 ];
 
-// Display all events
-router.get('/', function(req, res, next) {
-  res.render('events', {
-    title: 'Curate Events',
-    events: events
-  });
+// Display all events from MongoDB.
+// Adapted from the INFR3120 MongoDB CRUD lectures.
+router.get('/', async function(req, res, next) {
+  try {
+    let eventList = await Event.find({});
+    
+    res.render('events', {
+      title: 'Curate Events',
+      events: eventList
+    });
+  } catch (error) {
+    console.error(error);
+    next(error);
+  }
 });
 // Show the page to create an event
 router.get('/create', function(req, res, next) {
@@ -40,120 +51,115 @@ router.get('/create', function(req, res, next) {
     title: 'Create Event'
   });
 });
-// Display details for one event
-router.get('/:id', function(req, res, next) {
-  let selectedEvent = events.find(function(event) {
-    return event.id == req.params.id;
-  });
+// Display details for one event from MongoDB.
+// Adapted from the INFR3120 November 16 CRUD lecture.
+router.get('/:id', async function(req, res, next) {
+  try {
+    let id = req.params.id;
+    let selectedEvent = await Event.findById(id);
 
-  if (!selectedEvent) {
-    return res.status(404).send('Event not found');
-  }
-
-  res.render('event-details', {
-    title: selectedEvent.name,
-    event: selectedEvent
-  });
-});
-
-
-// GET route to display the Edit Event form
-router.get('/:id/edit', function(req, res, next) {
-
-  // Find the event matching the ID in the URL
-  let selectedEvent = events.find(function(event) {
-    return event.id == req.params.id;
-  });
-
-  // Return an error if the event does not exist
-  if (!selectedEvent) {
-    return res.status(404).send('Event not found');
-  }
-
-  // Display the edit form with existing event information
-  res.render('edit-event', {
-    title: 'Edit Event',
-    event: selectedEvent
-  });
-
-});
-
-
-// POST route to save updated event information
-router.post('/:id/edit', function(req, res, next) {
-
-  // Find the event that needs to be updated
-  let selectedEvent = events.find(function(event) {
-    return event.id == req.params.id;
-  });
-
-  // Check whether the event exists
-  if (!selectedEvent) {
-    return res.status(404).send('Event not found');
-  }
-
-  // Check that all required fields were submitted
-  if (!req.body.name || !req.body.date ||
-      !req.body.location || !req.body.description) {
-    return res.status(400).send('All fields are required');
-  }
-
-  // Update the event using submitted form values
-  selectedEvent.name = req.body.name;
-  selectedEvent.date = req.body.date;
-  selectedEvent.location = req.body.location;
-  selectedEvent.description = req.body.description;
-
-  // Return to the updated event details page
-  res.redirect('/events/' + selectedEvent.id);
-
-});
-
-
-// POST route to delete an existing event
-router.post('/:id/delete', function(req, res, next) {
-
-  // Find the index of the selected event
-  let eventIndex = events.findIndex(function(event) {
-    return event.id == req.params.id;
-  });
-
-  // Check whether the event exists
-  if (eventIndex === -1) {
-    return res.status(404).send('Event not found');
-  }
-
-  // Remove one event from the array
-  events.splice(eventIndex, 1);
-
-  // Return to the event listing page
-  res.redirect('/events');
-
-});
-// This is used to save an event which is prompted by user
-router.post('/create', function(req, res, next) {
-  if (!req.body.name || !req.body.date ||
-      !req.body.location || !req.body.description) {
-    return res.status(400).send('Must Fill Out Everything!');
-  }
-
-  let IdNew = 1;
-
-  events.forEach(function(event) {
-    if (event.id >= IdNew) {
-      IdNew = event.id + 1;
+    if (!selectedEvent) {
+      return res.status(404).send('Event not found');
     }
-  });
 
-  let EventNew = {
-    id: IdNew,
-    name: req.body.name,
-    date: req.body.date,
-    location: req.body.location,
-    description: req.body.description
-  };
+    res.render('event-details', {
+      title: selectedEvent.name,
+      event: selectedEvent
+    });
+  } catch (error) {
+    console.error(error);
+    next(error);
+  }
+});
 
-  events.push(EventNew);
-  res.redirect('/events');
+
+
+// Display the edit form for an existing event.
+// Adapted from the INFR3120 November 16 CRUD lecture.
+router.get('/:id/edit', async function(req, res, next) {
+  try {
+    let id = req.params.id;
+    let selectedEvent = await Event.findById(id);
+
+    if (!selectedEvent) {
+      return res.status(404).send('Event not found');
+    }
+
+    res.render('edit-event', {
+      title: 'Edit Event',
+      event: selectedEvent
+    });
+  } catch (error) {
+    console.error(error);
+    next(error);
+  }
+});
+
+
+// Update an existing event in MongoDB.
+// Adapted from the INFR3120 November 16 CRUD lecture.
+router.post('/:id/edit', async function(req, res, next) {
+  try {
+    let id = req.params.id;
+
+    let updatedEvent = {
+      name: req.body.name,
+      date: req.body.date,
+      location: req.body.location,
+      description: req.body.description
+    };
+
+    let result = await Event.findByIdAndUpdate(id, updatedEvent);
+
+    if (!result) {
+      return res.status(404).send('Event not found');
+    }
+
+    res.redirect('/events');
+  } catch (error) {
+    console.error(error);
+    next(error);
+  }
+});
+
+
+// Delete an event from MongoDB.
+// Adapted from the INFR3120 November 16 CRUD lecture.
+router.post('/:id/delete', async function(req, res, next) {
+  try {
+    let id = req.params.id;
+
+    let result = await Event.deleteOne({ _id: id });
+
+    if (result.deletedCount === 0) {
+      return res.status(404).send('Event not found');
+    }
+
+    res.redirect('/events');
+  } catch (error) {
+    console.error(error);
+    next(error);
+  }
+});
+
+
+// Create a new event in MongoDB.
+// Adapted from the INFR3120 MongoDB CRUD lectures.
+router.post('/create', async function(req, res, next) {
+  try {
+    let newEvent = new Event({
+      name: req.body.name,
+      date: req.body.date,
+      location: req.body.location,
+      description: req.body.description
+    });
+
+    await newEvent.save();
+
+    res.redirect('/events');
+  } catch (error) {
+    console.error(error);
+    next(error);
+  }
 });
 module.exports = router;

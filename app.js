@@ -41,8 +41,11 @@ app.use(function(err, req, res, next) {
 });
 
 let mongoose = require('mongoose');
+let DB = require('./config/db');
 
-mongoose.connect(process.env.MONGODB_URI)
+require('./models/event');
+
+mongoose.connect(DB.URI)
     .then(function() {
         console.log('MongoDB connected successfully');
     })
