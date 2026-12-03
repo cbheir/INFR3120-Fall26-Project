@@ -109,7 +109,11 @@ router.post('/:id/edit', async function(req, res, next) {
       description: req.body.description
     };
 
-    let result = await Event.findByIdAndUpdate(id, updatedEvent);
+    let result = await Event.findByIdAndUpdate(
+    id,
+    updatedEvent,
+    { runValidators: true }
+);
 
     if (!result) {
       return res.status(404).send('Event not found');
