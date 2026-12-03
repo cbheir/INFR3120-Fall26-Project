@@ -1,5 +1,5 @@
 # INFR3120-Fall26-Project
-## Group 31 - Project Part 1 
+## Group 31 - Project Part 2 
 
 ## Project Overview 
 Curate is the name of our web based event planning application. It is designed to organize various types of events. These events vary from birthdays, weddings, corporate events, or a regular party. The goal is to reduce complexity by providing an accessible platform for the details of events to be managed all in one place. Our team aims to develop a straightforward interface that removes the requirement to navigate through multiple platforms. 
@@ -17,7 +17,9 @@ The development process behind Curate includes the use of Node.js, Express.js, E
 - HTML: structured homepage, navigation, hero section, event categories and footer
 - CSS: styled the website (colours, text, spacing, images, buttons and layouts)
 - Github: version control, tracking individual contributions and collaboration
-- MongoDB
+- MongoDB Atlas
+- Mongoose
+- REST API
 - Render
 
 ## Team Members and Contribution
@@ -40,15 +42,33 @@ The development process behind Curate includes the use of Node.js, Express.js, E
 - Prepare final ZIP file for submission
 
 ### Harrison Golden
+### Harrison Golden
+
+**Part 1**
 - Created events.ejs to display available events in an HTML table
 - Created event-details.ejs to display detailed information about a selected event
-- Created edit-event.ejs to allow users to modify exisitng event information
-- Created events.js to handle event listing, individual event details, editing, and deletion using Express GET and POST routes
-- Implemented basic validation on submit forms
+- Created edit-event.ejs to allow users to modify existing event information
+- Created events.js to handle event listing, individual event details, editing and deletion using Express GET and POST routes
+- Implemented basic validation on submitted forms
 - Added functionality to delete an event and redirect the user to the event listing page
-- Added CSS styling for the events table, edit form, and delete button
-- Added navigation links to existing pages to allow users to access the event listing and related pages
-- Responsible for configuring and deploying our project to render
+- Added CSS styling for the events table, edit form and delete button
+- Added navigation links to allow users to access the event listing and related pages
+- Configured and deployed the project to Render
+
+**Part 2**
+- Reviewed and improved existing event creation, listing, details, editing and deletion functionality
+- Created the Event model using Mongoose to define the structure of event documents
+- Connected the event management functionality to MongoDB Atlas
+- Replaced temporary array storage with persistent MongoDB storage
+- Updated existing Express routes to perform CRUD operations using Mongoose
+- Created events-api.js to handle REST API requests for Angular integration
+- Implemented GET, POST, PUT and DELETE endpoints for event management
+- Configured environment variables to securely store database connection credentials
+- Implemented server-side validation for event creation and updates
+- Implemented API error handling for invalid event information, invalid IDs and missing events
+- Tested database connectivity, data persistence and all CRUD operations
+- Created API.md to document the backend endpoints, request formats and responses for Angular integration
+- Prepared backend configuration for deployment to a new cloud application container
 
 ### Nerrosan Kajendiran
 - Created createEvent.ejs inorder to allow users to make events
@@ -96,20 +116,56 @@ https://youtu.be/v2Oucg6wqAQ
 
 - Harrison Golden
     - INFR3120 HTML and CSS Lecture material
-        - Used for HTML tables, hyperlinks, navigation, forms, input fields, buttons, and CSS styling
+        - Used for HTML tables, hyperlinks, navigation, forms, input fields, buttons and CSS styling
     - INFR3120 MEAN Stack Development Lecture slides
         - Express.js routing and route handlers
         - Request and response objects, including req.params and req.body
-        - Response methods including res.render(), res.redirect(), res.status(), and res.send()
+        - Response methods including res.render(), res.redirect(), res.status(), res.send() and res.json()
         - EJS templating and displaying dynamic information
         - Express application structure and rendering views
+    - INFR3120 MongoDB Lecture slides
+        - Creating Mongoose schemas and models
+        - Retrieving and creating MongoDB documents
+        - Returning database information through JSON responses
+        - Developing REST API endpoints
+    - INFR3120 MongoDB Cloud Deployment Lecture
+        - Configuring MongoDB Atlas
+        - Establishing database connectivity
+        - Configuring the database connection string
+    - INFR3120 November 16 CRUD Lecture
+        - Implementing asynchronous database operations using async/await
+        - Retrieving documents using find() and findById()
+        - Creating documents using save()
+        - Updating documents using findByIdAndUpdate()
+        - Deleting documents using deleteOne()
+        - Handling database errors using try/catch
 
-    - External Code
-        - Express.js , Routing 
-            - used to retrieve route parameters, process form submissions, render pages, redirect users, and handle missing records
+    - External Code / Online References
+        - Express.js Routing
+            - https://expressjs.com/en/5x/guide/routing/
+            - Referenced for route parameters, form submissions, rendering pages and redirecting users
+        - Express.js Error Handling
+            - https://expressjs.com/en/guide/error-handling.html
+            - Referenced for API error-handling middleware
+        - Mongoose Validation
+            - https://mongoosejs.com/docs/validation.html
+            - Referenced for required schema fields and enabling validation during updates
+        - Mongoose Schema Types
+            - https://mongoosejs.com/docs/schematypes.html
+            - Referenced for schema field configuration and removing unnecessary whitespace
+        - Mongoose Model API
+            - https://mongoosejs.com/docs/api/model.html
+            - Referenced for returning updated documents and specifying the existing MongoDB collection
+        - Mongoose Error Handling
+            - https://mongoosejs.com/docs/api/error.html
+            - Referenced for handling ValidationError and CastError
+        - Node.js CLI Documentation
+            - https://nodejs.org/api/cli.html
+            - Referenced for loading local environment variables
         - Claude.ai
-            - Deleting an event using .splice()
-            - Confirming deletion using confirm()
+            - Assisted with deleting events using splice() and confirming deletion using confirm() during Part 1
+            - Assisted with adapting course examples to the Curate application
+            - Assisted with environment variable configuration, troubleshooting and backend testing
 
 - Nerrosan Kajendiran
 - INFR3120 HTML and CSS Lecture material
