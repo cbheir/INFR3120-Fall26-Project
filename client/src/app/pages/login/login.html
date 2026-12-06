@@ -14,9 +14,40 @@ References:
             <p>Log in to your Curate account.</p>
 
             <!-- login form -->
-             
+             <form>
+                <fieldset class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text"
+                           class="form-control"
+                           name="username"
+                           id="username"
+                           placeholder="Enter your username"
+                           required>
+                </fieldset>
 
+                <fieldset class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password"
+                           class="form-control"
+                           name="password"
+                           id="password"
+                           placeholder="Enter your password"
+                           required>
+                </fieldset>
 
+                <!-- login button -->
+                 <button type="button" class="auth-button">
+                    Login
+                 </button>
+
+             </form>
+
+             <!-- registration link -->
+              <p class="auth-link">
+                Don't have an account?
+                <a routerLink="/register">register</a>
+              </p>
+        
         </div>
     </div>
 </main>
