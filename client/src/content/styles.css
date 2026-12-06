@@ -286,3 +286,21 @@ body {
 .events-page .delete-button:hover {
   background-color: #922b21;
 }
+
+/*
+angular frontend adjustments
+*/
+
+#curate-header {
+  background-color: rgb(254, 251, 239))
+  text-align: center;
+  padding: 20px 20px 0;
+}
+
+#navigation {
+  padding-top: 10px;
+}
+
+#curate-header .logo-link {
+  margin-bottom: 0;
+}
