@@ -20,6 +20,7 @@ The development process behind Curate includes the use of Node.js, Express.js, E
 - MongoDB Atlas
 - Mongoose
 - REST API
+- Angular
 - Render
 
 ## Team Members and Contribution
