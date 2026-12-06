@@ -1,0 +1,379 @@
+/*
+References: 
+- Course lecture slides and hands on material
+*/
+
+/* general page */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: rgb(254, 251, 239);
+  color: rgb(34, 38, 70);
+}
+
+/* navigation */
+
+#navigation {
+  background-color: rgb(254, 251, 239);
+  padding: 20px 40px;
+  text-align: center;
+  border-bottom: 1px solid rgb(243, 232, 222);
+}
+
+#navigation h1 {
+  font-size:36px;
+  color: rgb(34, 38, 70);
+  margin: 0 0 15px 0;
+}
+
+#navigation a {
+  color: rgb(34, 38, 70);
+  text-decoration: none;
+  font-size: 16px;
+  margin: 0 15px;
+}
+
+#navigation a:hover {
+  color: rgb(215, 150, 150);
+}
+
+/* curate logo */
+.logo-link{
+  display:block;
+  margin-bottom: 12px;
+}
+
+.curate-logo {
+  width: 150px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+#hero {
+  background-color: rgb(255, 239, 242);
+  background-image: 
+  
+  linear-gradient(
+    rgba(0, 0, 0, 0.25),
+    rgba(0, 0, 0, 0.25)
+  ),
+  
+  url("/images/homepage image.jpg");
+  
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  text-align: center;
+  padding: 100px 20px;
+  color: rgb(255, 254, 254);
+}
+
+#hero h2 {
+  font-size: 48px;
+  margin-bottom: 20px;
+  text-shadow: 1px 2px 5px rgb(57, 55, 55);
+}
+
+#hero p {
+  font-size: 19px;
+  line-height: 1.8;
+  max-width: 650px;
+  margin: 0 auto 30px auto;
+  text-shadow: 1px 2px 5px rgb(57, 55, 55);
+}
+
+/* hero button */
+.hero-button {
+  display: inline-block;
+  background-color: rgb(34, 38, 70);
+  color: rgb(255, 254, 254);
+  padding: 15px 35px;
+  text-decoration: none;
+  font-size: 17px;
+  border-radius: 5px;
+}
+
+.hero-button:hover {
+  background-color: rgb(215, 150, 150);
+}
+
+/* event categories */
+
+#categories {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: rgb(254, 251, 239);
+}
+
+#categories h2 {
+  font-size: 32px;
+  color: rgb(34, 38, 70);
+  margin-bottom:20px;
+}
+
+#categories p {
+  font-size: 17px;
+  color: rgb(57, 55, 55);
+  margin-bottom: 35px;
+}
+
+.category {
+  display: inline-block;
+  vertical-align: top;
+  width: 220px;
+  margin: 15px;
+  background-color: rgb(249, 250, 255);
+  border: 1px solid rgb(236, 221, 210);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.category img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.category h3 {
+  font-size: 18px;
+  color: rgb(34, 38, 70);
+  padding: 10px;
+}
+
+/* footer */
+#footer {
+  background-color: rgb(34, 38, 70);
+  color: rgb(255, 254, 254);
+  text-align: center;
+  padding: 25px;
+}
+
+#footer p {
+  margin: 0;
+}
+
+/* responsive */
+
+@media screen and (max-width: 768px) {
+  #navigation {
+    padding: 20px 10px;
+  }
+
+  #navigation a {
+    display: inline-block;
+    margin: 8px;
+  }
+
+  #hero {
+    padding: 70px 20px;
+  }
+
+  #hero h2 {
+    font-size: 34px;
+  }
+
+  #hero p {
+    font-size: 16px;
+  }
+
+  .category {
+    width: 80%;
+    max-width: 300px;
+  }
+}
+
+
+/* Event listing page */
+.events-page {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.events-page h1 {
+  margin-bottom: 10px;
+}
+
+/* Event table */
+.events-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 25px;
+}
+
+.events-table th,
+.events-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+
+.events-table th {
+  background-color: #24334d;
+  color: white;
+}
+
+.events-table tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+.events-table tr:hover {
+  background-color: #e5e5e5;
+}
+
+
+/* Edit Event Form */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.events-page button {
+  background-color: #24334d;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.events-page button:hover {
+  background-color: #364b70;
+}
+
+.events-page form a {
+  margin-left: 15px;
+}
+
+
+/* Delete Event Button */
+
+.events-page .delete-button {
+  background-color: #c0392b;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+.events-page .delete-button:hover {
+  background-color: #922b21;
+}
+
+/*
+angular frontend adjustments
+*/
+
+#curate-header {
+  background-color: rgb(254, 251, 239))
+  text-align: center;
+  padding: 20px 20px 0;
+}
+
+#navigation {
+  padding-top: 10px;
+}
+
+#curate-header .logo-link {
+  margin-bottom: 0;
+}
+
+/* authentication page layout */
+
+.auth-page {
+  padding: 60px 20px;
+}
+
+/* form container */
+.auth-page .col-md-4 {
+  background-color: rgb(249, 250, 255);
+  border: 1px solid rgb(236, 221, 210);
+  border-radius: 8px;
+  padding: 30px;
+}
+
+/* page headings */
+.auth-page h1 {
+  font-size: 30px;
+  color: rgb(34, 38, 70);
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.auth-page p {
+  text-align: center;
+  margin-bottom: 25px;
+  color: rgb(57, 55, 55);
+}
+
+/* form labels */
+.auth-page label {
+  color: rgb(34, 38, 70);
+}
+
+/* login and register buttons */
+.auth-button {
+  width: 100%;
+  background-color: rgb(34, 38, 70);
+  color: rgb(255, 239, 242);
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.auth-button:hover {
+  background-color: rgb(215, 150, 150);
+}
+
+/* authentication navigation links */
+.auth-page .auth-link {
+  margin-top: 25px;
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+.auth-link a {
+  color: rgb(34, 38, 70);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.auth-link a:hover {
+  color: rgb(215, 150, 150);
+}
+
+/* authentication layout */
+@media screen and (max-width: 768px) {
+  .auth-page {
+    padding: 30px 20px;
+  }
+}

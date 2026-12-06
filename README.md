@@ -24,6 +24,7 @@ The development process behind Curate includes the use of Node.js, Express.js, E
 
 ## Team Members and Contribution
 ### Christina Bheir 
+**Part 1**
 - Setup of the initial express generator using EJS as view engine
 - Configured intial express app structure: app.js, routes, views and public folders
 - Created index.ejs to develop Curate homepage, nav bar, hero section, event categories & footer
@@ -41,7 +42,29 @@ The development process behind Curate includes the use of Node.js, Express.js, E
 - Testing final application 
 - Prepare final ZIP file for submission
 
-### Harrison Golden
+**Part 2**
+- Reviewed and improved the existing Curate homepage 
+- Configured the Angular frontend within the existing curate project according to course materials 
+- Installed and configured bootstrap, font awesome, jQuery and req dependencies for the angular frontend 
+- Configured angular.json to integrate frontend stylesheets, scripts and libraries 
+- Created reusable angular header, main navigation and footer components 
+- Converted the existing EJS homepage into an Angular component 
+- Maintained and integrated the original curate logo, event category images and branding 
+- Improved typography, colours, spacing, page layouts and responsive styling 
+- Created the angular Login page interface with username and password fields 
+- Created the angular Register page interface with username, password, email and display name fields 
+- Implemented consistent styling for the Login and Register pages using the existing curate colour palette 
+- Configured app.routes.ts to handle navigation between the homepage, Login and Register pages 
+- Prepared the authentication interfaces and shared navigation component for backend authentication integration 
+- Prepared the angular frontend structure for event management components and REST API integration 
+- Tested the Angular homepage, Login and Register interfaces 
+- Identified and resolved Angular routing and HTML template errors 
+- Adjusted the angular production build budget to accommodate the installed frontend libraries 
+- Successfully compiled the Angular application for production using ng build 
+- Prepared the angular frontend for deployment to a separate cloud application container
+- Responsible for combining the final demo & presentation video together and uploading it
+- Prepare final ZIP file for submission
+
 ### Harrison Golden
 
 **Part 1**
@@ -84,12 +107,16 @@ The development process behind Curate includes the use of Node.js, Express.js, E
 ## Github Repository Link
 https://github.com/cbheir/INFR3120-Fall26-Project.git 
 
-## Deployed Render Website Link
+# Part 1 Links
+## Deployed Render Website Link:
 https://infr3120-fall26-project-rm49.onrender.com	
 
 ## Demonstration Video Link: 
 https://youtu.be/v2Oucg6wqAQ 
 
+# Part 2 Links
+## Deployed Render Website Link:
+## Demonstration Video Link: 
 
 - Harrison Golden
     - https://expressjs.com/en/5x/guide/routing/
@@ -112,6 +139,11 @@ https://youtu.be/v2Oucg6wqAQ
     - Canva 
         - Used the platform to create the original logo 
     - ChatGPT for troubleshooting minor errors in VSC
+    - Week 11 Recorded Lecture on CRUD and authentication
+    - Week 12 Recorded Lecture on Angular
+    - Week 12 supporting material and links
+    - https://docs.angularjs.org/guide/introduction 
+    - https://www.w3schools.com/angular/angular_intro.asp 
 
 
 - Harrison Golden
