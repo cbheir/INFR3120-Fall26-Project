@@ -3,6 +3,7 @@ let express = require('express');
 let path = require('path');
 let cookieParser = require('cookie-parser');
 let logger = require('morgan');
+let cors = require('cors');
 
 let indexRouter = require('./routes/index');
 let usersRouter = require('./routes/users');
@@ -10,6 +11,9 @@ let eventsRouter = require('./routes/events');
 let eventsApiRouter = require('./routes/events-api');
 
 let app = express();
+app.use(cors({
+  origin: process.env.FRONTEND_URL || 'http://localhost:4200', // Allow requests from the frontend URL
+}));
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));

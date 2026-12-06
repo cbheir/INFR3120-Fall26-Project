@@ -82,3 +82,23 @@ Authentication middleware and protected event routes will be integrated once the
 All five CRUD endpoints have been implemented and tested locally. Required-field validation, invalid ID handling and API error responses have also been implemented.
 
 Angular integration, authentication protection and production deployment are pending.
+
+## Angular Backend Integration
+
+During local development, the Angular frontend runs on http://localhost:4200 and the Express backend runs on http://localhost:3000.
+
+The Express backend uses CORS middleware to allow cross-origin requests from the Angular frontend.
+
+The permitted frontend origin is configured using the FRONTEND_URL environment variable.
+
+Local development configuration:
+
+```env
+FRONTEND_URL=http://localhost:4200
+```
+
+During cloud deployment, this variable will be updated to the deployed Angular frontend origin.
+
+Cross-origin GET requests and OPTIONS preflight requests for POST, PUT and DELETE have been tested locally.
+
+Authentication-specific configuration and final Angular event service integration will be completed once the remaining frontend and authentication functionality is available.

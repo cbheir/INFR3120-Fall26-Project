@@ -93,6 +93,9 @@ The development process behind Curate includes the use of Node.js, Express.js, E
 - Tested database connectivity, data persistence and all CRUD operations
 - Created API.md to document the backend endpoints, request formats and responses for Angular integration
 - Prepared backend configuration for deployment to a new cloud application container
+- Configured CORS middleware to support communication between the Angular frontend and Express backend
+- Configured the permitted frontend origin using environment variables
+- Tested cross-origin API communication and HTTP preflight requests
 
 ### Nerrosan Kajendiran
 - Created createEvent.ejs inorder to allow users to make events
@@ -199,6 +202,12 @@ https://youtu.be/v2Oucg6wqAQ
             - Assisted with deleting events using splice() and confirming deletion using confirm() during Part 1
             - Assisted with adapting course examples to the Curate application
             - Assisted with environment variable configuration, troubleshooting and backend testing
+        - MDN Cross-Origin Resource Sharing (CORS)
+        - https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
+        - Referenced for cross-origin communication and preflight requests
+        - Express CORS Middleware
+        - https://expressjs.com/en/resources/middleware/cors.html
+        - Referenced for configuring CORS middleware and permitted frontend origins
 
 - Nerrosan Kajendiran
 - INFR3120 HTML and CSS Lecture material

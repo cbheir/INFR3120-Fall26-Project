@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "start": "node --env-file-if-exists=.env ./bin/www"
-},
+  },
   "dependencies": {
     "cookie-parser": "~1.4.4",
+    "cors": "^2.8.6",
     "debug": "~2.6.9",
     "ejs": "~2.6.1",
     "express": "~4.16.1",
