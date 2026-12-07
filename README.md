@@ -96,6 +96,13 @@ The development process behind Curate includes the use of Node.js, Express.js, E
 - Configured CORS middleware to support communication between the Angular frontend and Express backend
 - Configured the permitted frontend origin using environment variables
 - Tested cross-origin API communication and HTTP preflight requests
+- Integrated authentication middleware into the existing event creation, editing and deletion routes.
+- Tested protected routes to prevent unauthenticated event modifications.
+- Verified authenticated CRUD operations and database persistence.
+- Integrated backend session management with MongoDB Atlas.
+- Configured production session cookies and request origin validation.
+- Configured environment variables for secure backend deployment.
+- Integrated authentication and credential support into the existing CORS configuration.
 
 ### Nerrosan Kajendiran
 - Created createEvent.ejs inorder to allow users to make events
@@ -208,6 +215,20 @@ https://youtu.be/v2Oucg6wqAQ
         - Express CORS Middleware
         - https://expressjs.com/en/resources/middleware/cors.html
         - Referenced for configuring CORS middleware and permitted frontend origins
+        - Express Session — Session management, cookie configuration and production security.
+        https://expressjs.com/en/resources/middleware/session.html
+
+        - Connect Mongo — Persistent session storage using MongoDB.
+        https://www.npmjs.com/package/connect-mongo
+
+        - Express Behind Proxies — Reverse proxy configuration for cloud deployment.
+        https://expressjs.com/en/guide/behind-proxies.html
+
+        - OWASP CSRF Prevention — Request origin validation.
+        https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
+
+        - Node.js Crypto — Generating a secure session secret.
+        https://nodejs.org/api/crypto.html
 
 - Nerrosan Kajendiran
 - INFR3120 HTML and CSS Lecture material

@@ -102,3 +102,44 @@ During cloud deployment, this variable will be updated to the deployed Angular f
 Cross-origin GET requests and OPTIONS preflight requests for POST, PUT and DELETE have been tested locally.
 
 Authentication-specific configuration and final Angular event service integration will be completed once the remaining frontend and authentication functionality is available.
+
+## Authentication
+
+The backend uses session-based authentication with session data stored in MongoDB Atlas.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /api/auth/register | Register a user |
+| POST | /api/auth/login | Log in |
+| POST | /api/auth/logout | Log out |
+| GET | /api/auth/status | Check authentication status |
+
+## Event Route Access
+
+| Method | Endpoint | Authentication Required |
+|---|---|---|
+| GET | /api/events | No |
+| GET | /api/events/:id | No |
+| POST | /api/events | Yes |
+| PUT | /api/events/:id | Yes |
+| DELETE | /api/events/:id | Yes |
+
+The original Express event creation, editing and deletion routes are also protected by authentication middleware.
+
+Angular HTTP requests must include credentials using `withCredentials: true` when interacting with session-based authentication.
+
+State-changing requests must originate from the configured frontend URL.
+
+Additional response codes:
+
+- 401 Unauthorized — The user is not authenticated.
+- 403 Forbidden — The request originated from an unapproved origin.
+
+## Environment Variables
+
+- `MONGODB_URI` — MongoDB Atlas connection string.
+- `SESSION_SECRET` — Secret used to sign session cookies.
+- `FRONTEND_URL` — Approved Angular frontend origin.
+- `NODE_ENV` — Application environment.
+
+Sensitive environment variable values are excluded from the GitHub repository.
