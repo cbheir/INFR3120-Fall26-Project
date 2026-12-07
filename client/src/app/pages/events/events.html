@@ -1,0 +1,26 @@
+<div class="container py-5">
+  <h1 class="mb-4">Upcoming Events</h1>
+
+  @if (loading()) {
+    <p>Loading events...</p>
+  } @else if (error()) {
+    <p class="text-danger">{{ error() }}</p>
+  } @else {
+    <div class="row">
+      @for (event of events(); track event._id) {
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h4 class="card-title">{{ event.name }}</h4>
+              <p><strong>Date:</strong> {{ event.date }}</p>
+              <p><strong>Location:</strong> {{ event.location }}</p>
+              <p>{{ event.description }}</p>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <p>No events available.</p>
+      }
+    </div>
+  }
+</div>
