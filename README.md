@@ -103,6 +103,10 @@ The development process behind Curate includes the use of Node.js, Express.js, E
 - Configured production session cookies and request origin validation.
 - Configured environment variables for secure backend deployment.
 - Integrated authentication and credential support into the existing CORS configuration.
+- Deployed the Express backend to a new Render cloud application container.
+- Configured production environment variables and secure session management.
+- Tested deployed authentication, protected CRUD operations and MongoDB Atlas connectivity.
+- Verified that unauthenticated users cannot create, update or delete events through the deployed API.
 
 ### Nerrosan Kajendiran
 - Created createEvent.ejs inorder to allow users to make events
@@ -127,6 +131,7 @@ https://youtu.be/v2Oucg6wqAQ
 
 # Part 2 Links
 ## Deployed Render Website Link:
+https://curate-backend-div3.onrender.com
 ## Demonstration Video Link: 
 
 - Harrison Golden

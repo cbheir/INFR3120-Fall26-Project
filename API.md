@@ -6,7 +6,7 @@ The Curate backend uses Express, Mongoose and MongoDB Atlas to manage event info
 
 Local development: `http://localhost:3000/api/events`
 
-The production URL will be added after cloud deployment.
+[The production URL will be added after cloud deployment.](https://curate-backend-div3.onrender.com/api)
 
 ## Event Structure
 
