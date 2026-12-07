@@ -1,1 +1,53 @@
-<p>edit-event works!</p>
+<div class="container py-5">
+
+    <h1>Edit Event</h1>
+
+    @if (event(); as selectedEvent) {
+
+        <form (ngSubmit)="updateEvent()" #eventForm="ngForm">
+
+            <div class="mb-3">
+                <label for="name">Event Name</label>
+                <input id="name" type="text" class="form-control"
+                       name="name"
+                       [(ngModel)]="selectedEvent.name" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="date">Date</label>
+                <input id="date" type="date" class="form-control"
+                       name="date"
+                       [(ngModel)]="selectedEvent.date" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="location">Location</label>
+                <input id="location" type="text" class="form-control"
+                       name="location"
+                       [(ngModel)]="selectedEvent.location" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="description">Description</label>
+                <textarea id="description" class="form-control"
+                          name="description"
+                          [(ngModel)]="selectedEvent.description"
+                          required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary"
+                    [disabled]="eventForm.invalid">
+                Save Changes
+            </button>
+
+        </form>
+
+    } @else if (!error()) {
+        <p>Loading event...</p>
+    }
+
+    @if (error()) {
+        <p class="text-danger">{{ error() }}</p>
+    }
+
+</div>

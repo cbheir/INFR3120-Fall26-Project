@@ -1,15 +1,34 @@
 <!--
 References:
-- INFR3120 Week 12 Recorded Lecture 
+- INFR3120 Week 12 Recorded Lecture
 - Week 12 posted links and material
+- ChatGPT assistance
 -->
 
-<!-- main navigation links -->
 <div id="navigation">
+
   <a routerLink="/">Home</a>
-  <a routerLink="/" fragment="categories">Event Categories</a>
-  <a routerLink="/events/create">Create Event</a>
+
+  <a routerLink="/" fragment="categories">
+    Event Categories
+  </a>
+
+  @if (loggedIn()) {
+    <a routerLink="/events/create">Create Event</a>
+  }
+
   <a routerLink="/events">View Events</a>
-  <a routerLink="/login">Login</a>
+
+  @if (loggedIn()) {
+    <a href="/" (click)="$event.preventDefault(); logout()">
+      Logout
+    </a>
+  } @else {
+    <a routerLink="/login">Login</a>
+  }
+
 </div>
 
+@if (error()) {
+  <p class="text-danger">{{ error() }}</p>
+}

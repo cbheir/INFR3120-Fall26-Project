@@ -1,1 +1,35 @@
-<p>event-details works!</p>
+<div class="container py-5">
+
+    @if (event(); as selectedEvent) {
+
+        <h1>{{ selectedEvent.name }}</h1>
+
+        <p><strong>Date:</strong> {{ selectedEvent.date }}</p>
+        <p><strong>Location:</strong> {{ selectedEvent.location }}</p>
+        <p>{{ selectedEvent.description }}</p>
+
+        @if (loggedIn()) {
+            <a [routerLink]="['/events', selectedEvent._id, 'edit']"
+               class="btn btn-primary me-2">
+                Edit Event
+            </a>
+
+            <button class="btn btn-danger me-2"
+                    (click)="deleteEvent()">
+                Delete Event
+            </button>
+        }
+
+        <a routerLink="/events" class="btn btn-secondary">
+            Back to Events
+        </a>
+
+    } @else if (!error()) {
+        <p>Loading event...</p>
+    }
+
+    @if (error()) {
+        <p class="text-danger">{{ error() }}</p>
+    }
+
+</div>

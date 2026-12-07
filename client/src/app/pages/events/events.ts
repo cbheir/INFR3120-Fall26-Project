@@ -1,5 +1,6 @@
 import { Component, afterNextRender, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { RouterLink } from '@angular/router';
 
 interface Event {
   _id: string;
@@ -10,7 +11,7 @@ interface Event {
 }
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-events',
   styleUrl: './events.css',
   templateUrl: './events.html',
