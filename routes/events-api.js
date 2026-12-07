@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+// Import authentication middleware
 const requireLogin = require('../middleware/auth');
 require('../models/event');
 const Event = require('mongoose').model('Event');
@@ -42,6 +43,7 @@ router.get('/:id', async function(req, res, next) {
 // Create a new event through the REST API.
 // Adapted from the INFR3120 MongoDB slideshow
 // and November 16 CRUD lecture.
+// Require login before creating events
 router.post('/', requireLogin, async function(req, res, next) {
     try {
         let newEvent = new Event({
@@ -63,6 +65,7 @@ router.post('/', requireLogin, async function(req, res, next) {
 // Update an existing event through the REST API.
 // Adapted from the INFR3120 November 16 CRUD lecture
 // and MongoDB slideshow.
+// Require login before updating events
 router.put('/:id', requireLogin, async function(req, res, next) {
     try {
         let id = req.params.id;
@@ -103,6 +106,7 @@ router.put('/:id', requireLogin, async function(req, res, next) {
 
 // Delete an event through the REST API.
 // Adapted from the INFR3120 November 16 CRUD lecture.
+// Require login before deleting events
 router.delete('/:id', requireLogin, async function(req, res, next) {
     try {
         let id = req.params.id;
