@@ -64,8 +64,10 @@ app.use(cors({
 app.use(function(req, res, next) {
     if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
         const origin = req.get('Origin');
-
-        if (origin !== frontendOrigin) {
+        if (
+    origin !== frontendOrigin &&
+    !(process.env.CODESPACES === 'true' && origin === 'http://localhost:4201')
+) {
             return res.status(403).json({
                 message: 'Request origin not allowed'
             });
