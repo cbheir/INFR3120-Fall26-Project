@@ -3,12 +3,12 @@ let express = require('express');
 let path = require('path');
 let cookieParser = require('cookie-parser');
 let logger = require('morgan');
-
+let session = require('express-session');
 let indexRouter = require('./routes/index');
 let usersRouter = require('./routes/users');
 let eventsRouter = require('./routes/events');
 let eventsApiRouter = require('./routes/events-api');
-
+let authRouter = require('./routes/auth');
 let app = express();
 
 // view engine setup
@@ -19,11 +19,17 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false
+}));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/events', eventsRouter);
+app.use('/api/auth', authRouter);
 app.use('/api/events', eventsApiRouter);
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
