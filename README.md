@@ -147,8 +147,11 @@ https://youtu.be/v2Oucg6wqAQ
 ##DEMO Website LINK
 https://improved-space-orbit-6qxvrx5qjwxhrqj7-4201.app.github.dev/
 
-## Deployed Render Website Link:
+## Deployed Render Back End Website Link:
 https://curate-backend-div3.onrender.com
+
+## Deployed Render Front End Website Link:
+https://curate-frontend-ui51.onrender.com
 
 ## Demonstration Video Link: 
 https://youtu.be/Oud2L2JDZZI?si=QB0tPE-rc64oDjWy
