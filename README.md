@@ -144,8 +144,6 @@ https://infr3120-fall26-project-rm49.onrender.com
 https://youtu.be/v2Oucg6wqAQ 
 
 # Part 2 Links
-## Demo Website Link
-https://improved-space-orbit-6qxvrx5qjwxhrqj7-4201.app.github.dev/
 
 ## Deployed Render Back End Website Link:
 https://curate-backend-div3.onrender.com
@@ -156,6 +154,9 @@ https://curate-frontend-ui51.onrender.com
 ## Demonstration Video Link: 
 https://youtu.be/Oud2L2JDZZI?si=QB0tPE-rc64oDjWy
 
+## Development and Testing Website Link (not part of submission link)
+https://improved-space-orbit-6qxvrx5qjwxhrqj7-4201.app.github.dev/
+- Please note that this link was used for development and testing purposes. It may be unavailable.
 ## References and Code Attribution
 - Christina Bheir 
     - INFR3120: Week 1 - Basics of HTML and CSS
