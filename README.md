@@ -144,7 +144,7 @@ https://infr3120-fall26-project-rm49.onrender.com
 https://youtu.be/v2Oucg6wqAQ 
 
 # Part 2 Links
-##DEMO Website LINK
+## Demo Website Link
 https://improved-space-orbit-6qxvrx5qjwxhrqj7-4201.app.github.dev/
 
 ## Deployed Render Back End Website Link:
