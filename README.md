@@ -149,10 +149,9 @@ https://improved-space-orbit-6qxvrx5qjwxhrqj7-4201.app.github.dev/
 
 ## Deployed Render Website Link:
 https://curate-backend-div3.onrender.com
-## Demonstration Video Link: 
 
-- Harrison Golden
-    - https://expressjs.com/en/5x/guide/routing/
+## Demonstration Video Link: 
+https://youtu.be/Oud2L2JDZZI?si=QB0tPE-rc64oDjWy
 
 ## References and Code Attribution
 - Christina Bheir 
@@ -251,6 +250,8 @@ https://curate-backend-div3.onrender.com
 
         - Node.js Crypto — Generating a secure session secret.
         https://nodejs.org/api/crypto.html
+
+        - https://expressjs.com/en/5x/guide/routing/
 
 - Nerrosan Kajendiran
     - INFR3120 HTML and CSS Lecture material
