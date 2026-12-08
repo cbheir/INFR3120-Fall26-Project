@@ -109,13 +109,27 @@ The development process behind Curate includes the use of Node.js, Express.js, E
 - Verified that unauthenticated users cannot create, update or delete events through the deployed API.
 
 ### Nerrosan Kajendiran
-- Created createEvent.ejs inorder to allow users to make events
+
+**Part 1**
+- Created createEvent.ejs in order to allow users to make events
 - HTML form was added in order for users to enter the event name, date, location, and description
 - get and post routes in events.js were added in order to display the form/process new event 
-- - Validation was added to check all required fields are filled out before creating an event
+- Validation was added to check all required fields are filled out before creating an event
 - Used JavaScript to generate a new ID for each event
 - Functionality was added to save new events to old array
 - Redirecting was added to the events listing page post event is addition
+
+**Part 2**
+- Created a User model to store user information in MongoDB
+- Added registration, login and logout functionality
+- Securely store and verify passwords
+- Added validation to prevent duplicate accounts and invalid inputs
+- Used sessions to keep users logged in
+- Added authentication to prevent users from modifying events without logging in
+- Helped connect and test the Angular frontend with the Express backend
+- Fixed connection errors in GitHub Codespaces
+- Tested registration, login, logout, and event creation, editing and deletion
+- Pushed code changes to GitHub
 
 ## Links
 
@@ -130,6 +144,9 @@ https://infr3120-fall26-project-rm49.onrender.com
 https://youtu.be/v2Oucg6wqAQ 
 
 # Part 2 Links
+##DEMO Website LINK
+https://improved-space-orbit-6qxvrx5qjwxhrqj7-4201.app.github.dev/
+
 ## Deployed Render Website Link:
 https://curate-backend-div3.onrender.com
 ## Demonstration Video Link: 
@@ -236,20 +253,54 @@ https://curate-backend-div3.onrender.com
         https://nodejs.org/api/crypto.html
 
 - Nerrosan Kajendiran
-- INFR3120 HTML and CSS Lecture material
-    - Used for HTML forms, input fields, labels, buttons, navigation links, and basic styling
-- INFR3120 JavaScript Fundamentals Lecture material
-    - Used for variables, functions, conditional statements, and arrays
-- INFR3120 Routing and Express Lecture material
-    - Express.js GET and POST routes
-    - Using req.body to collect submitted form information
-    - Using res.render() to display the Create Event page
-    - Using res.redirect() to return to the events listing page
-    - Using res.status() and res.send() for validation
-- External Code / Online References
-    - Express.js Documentation-Referenced for GET and POST routing/handling form: https://expressjs.com/en/guide/routing.html
-    - W3Schools JavaScript Arrays Referenced for using arrays and the .push() method https://www.w3schools.com/js/js_arrays.asp
-    - W3Schools HTML Forms -Referenced for creating forms with input fields/ submit buttons https://www.w3schools.com/html/html_forms.asp
-- ChatGPT:Help with creating Event form/Express routing, Help with creating form validation/troubleshooting
+    - INFR3120 HTML and CSS Lecture material
+        - Used for HTML forms, input fields, labels, buttons and basic styling
+    - INFR3120 JavaScript Fundamentals Lecture material
+        - Used for variables, functions, conditional statements and arrays
+    - INFR3120 MEAN Stack Development Lecture slides
+        - Express.js GET and POST routes
+        - Using req.body to collect user information
+        - Using res.render() and res.redirect()
+        - Using res.status() and res.json() for API responses
+    - INFR3120 MongoDB Lecture slides
+        - Creating Mongoose schemas and models
+        - Storing and retrieving user information
+        - Checking for existing user accounts
+    - INFR3120 November 16 CRUD Lecture
+        - Using async/await for database operations
+        - Using findOne() to retrieve user information
+        - Handling errors using try/catch
+    - Week 11 Recorded Lecture on CRUD and authentication
+        - User registration and login
+        - Authentication and protected routes
+        - Session-based authentication
+
+    - External Code / Online References
+        - Express.js Routing
+            - https://expressjs.com/en/guide/routing.html
+            - GET and POST routes and handling form submissions
+        - W3Schools JavaScript Arrays
+            - https://www.w3schools.com/js/js_arrays.asp
+            - Using arrays and the .push() method
+        - W3Schools HTML Forms
+            - https://www.w3schools.com/html/html_forms.asp
+            - Creating forms and submit buttons
+        - Mongoose Models
+            - https://mongoosejs.com/docs/models.html
+            - Creating the User model
+        - bcrypt
+            - https://www.npmjs.com/package/bcrypt
+            - Password hashing and verification
+        - Express.js Middleware
+            - https://expressjs.com/en/guide/using-middleware.html
+            - Protecting routes from unauthorized users
+        - Express Session
+            - https://expressjs.com/en/resources/middleware/session.html
+            - Managing user login sessions
+        - MDN Cross-Origin Resource Sharing (CORS)
+            - https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
+            - Communication between the frontend and backend
+        - ChatGPT
+            - Assisted with troubleshooting
 
             
